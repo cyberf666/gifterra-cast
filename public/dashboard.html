@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gifterra Cast - Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🎬 Gifterra Cast</h1>
+      <p class="subtitle">投げ銭アラート設定ダッシュボード</p>
+    </header>
+
+    <main>
+      <!-- Streamer Info -->
+      <section class="info-section">
+        <h2>配信者情報</h2>
+        <div class="info-grid">
+          <div class="info-item">
+            <span class="info-label">Streamer ID:</span>
+            <span class="info-value" id="streamer-id">-</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">接続状態:</span>
+            <span class="info-value" id="connection-status">-</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Settings Form -->
+      <section class="settings-section">
+        <h2>オーバーレイ設定</h2>
+
+        <form id="settings-form">
+          <!-- Theme -->
+          <div class="form-group">
+            <label for="theme">テーマ</label>
+            <select id="theme" name="theme">
+              <option value="dark">Dark (ダーク)</option>
+              <option value="light">Light (ライト)</option>
+              <option value="neon">Neon (ネオン)</option>
+            </select>
+            <p class="form-help">アラート表示のカラーテーマを選択します</p>
+          </div>
+
+          <!-- Primary Color -->
+          <div class="form-group">
+            <label for="primaryColor">メインカラー</label>
+            <div class="color-input-group">
+              <input type="color" id="primaryColor" name="primaryColor" value="#8B2BE2">
+              <input type="text" id="primaryColorText" name="primaryColorText" value="#8B2BE2" pattern="^#[0-9A-Fa-f]{6}$">
+            </div>
+            <p class="form-help">アラートのメインカラーを指定します</p>
+          </div>
+
+          <!-- Position -->
+          <div class="form-group">
+            <label>表示位置</label>
+            <div class="radio-group">
+              <label class="radio-label">
+                <input type="radio" name="position" value="top-left">
+                <span>左上</span>
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="position" value="top-right">
+                <span>右上</span>
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="position" value="bottom-left">
+                <span>左下</span>
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="position" value="bottom-right" checked>
+                <span>右下</span>
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="position" value="center">
+                <span>中央</span>
+              </label>
+            </div>
+            <p class="form-help">OBS画面上でのアラート表示位置を選択します</p>
+          </div>
+
+          <!-- Min Amount -->
+          <div class="form-group">
+            <label for="minAmountToShow">最低表示金額 (円)</label>
+            <input type="number" id="minAmountToShow" name="minAmountToShow" value="0" min="0" step="100">
+            <p class="form-help">この金額未満の投げ銭は表示されません (0 = すべて表示)</p>
+          </div>
+
+          <!-- Animation Style -->
+          <div class="form-group">
+            <label for="animationStyle">アニメーション</label>
+            <select id="animationStyle" name="animationStyle">
+              <option value="slide">Slide (スライド)</option>
+              <option value="bounce">Bounce (バウンス)</option>
+              <option value="fade">Fade (フェード)</option>
+            </select>
+            <p class="form-help">アラートの表示/非表示アニメーションを選択します</p>
+          </div>
+
+          <!-- Sound Settings -->
+          <div class="form-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="soundEnabled" name="soundEnabled">
+              <span>効果音を有効にする</span>
+            </label>
+          </div>
+
+          <div class="form-group" id="soundUrlGroup" style="display: none;">
+            <label for="soundUrl">効果音 URL</label>
+            <input type="url" id="soundUrl" name="soundUrl" placeholder="https://example.com/sound.mp3">
+            <p class="form-help">MP3, WAV, OGG 形式の音声ファイルURLを指定します</p>
+          </div>
+
+          <!-- Buttons -->
+          <div class="button-group">
+            <button type="submit" class="btn btn-primary">
+              💾 設定を保存
+            </button>
+            <button type="button" class="btn btn-secondary" id="test-btn">
+              🧪 テスト送信
+            </button>
+            <button type="button" class="btn btn-secondary" id="reload-btn">
+              🔄 設定を再読み込み
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- OBS Setup Instructions -->
+      <section class="instructions-section">
+        <h2>OBS 設定方法</h2>
+        <div class="instructions">
+          <ol>
+            <li>OBS で「ソース」→「+」→「ブラウザ」を選択</li>
+            <li>以下の URL を入力してください：
+              <div class="code-block" id="overlay-url">
+                http://localhost:3000/overlay.html?streamerId=<span id="url-streamer-id">-</span>&token=<span id="url-token">YOUR_TOKEN</span>
+              </div>
+              <button class="btn btn-small" id="copy-url-btn">📋 URLをコピー</button>
+            </li>
+            <li>幅: <code>1920</code> / 高さ: <code>1080</code> に設定</li>
+            <li>「OK」をクリックして完了</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Status Messages -->
+      <div id="status-message" class="status-message" style="display: none;"></div>
+    </main>
+
+    <footer>
+      <p>&copy; 2025 Gifterra Cast - Powered by GIFTERRA</p>
+    </footer>
+  </div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

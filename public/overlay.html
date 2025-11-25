@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1920, initial-scale=1.0">
+  <title>Gifterra Cast - Overlay</title>
+  <link rel="stylesheet" href="overlay.css">
+</head>
+<body>
+  <!-- アラート表示エリア -->
+  <div id="alert-container"></div>
+
+  <!-- 接続状態インジケーター（開発時のデバッグ用） -->
+  <div id="connection-status" class="status-connecting">
+    <span id="status-text">接続中...</span>
+  </div>
+
+  <!-- オーディオ要素（効果音再生用） -->
+  <audio id="alert-sound" preload="auto"></audio>
+
+  <script src="overlay.js"></script>
+</body>
+</html>
